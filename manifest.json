@@ -1,0 +1,22 @@
+
+{
+  "manifest_version": 3,
+  "name": "SkillRack Helper",
+  "version": "1.0",
+  "description": "Enables copy/paste, text selection, and prevents logout on tab switch for SkillRack.",
+  "content_scripts": [
+    {
+      "matches": ["*://*.skillrack.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://*.skillrack.com/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ]
+}
